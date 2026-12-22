@@ -1,0 +1,4 @@
+﻿vendor,round,benchmark,submitted,runner,evidence_level,source,notes
+华为,2020 Training v0.7,ResNet-50,YES,中科院深圳先进院（代跑）,E2,MLPerf 官方结果名单（scouting N-16-06）,截至 2026-12 华为唯一一次官方提交
+华为,2020-2026 各轮 Datacenter Inference,全部,NO,,E2,MLPerf v6.1 结果核查（scouting N-16-06）,零提交
+其他国产 AI 芯片厂商,2020-2026 各轮 Datacenter Inference,全部,NO,,E2,MLPerf v6.1 结果核查（scouting N-16-06）,截至 2026-12 无一家国产厂商在数据中心推理有官方提交；逐厂商逐轮明细未公开细分（E0），本行为汇总行
