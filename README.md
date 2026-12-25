@@ -1,5 +1,7 @@
 # 国产 AI 算力「同口径基准」审计 v1.0
 
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 > 状态：**RUNNING（执行线，第一批 S4，降维版）** ｜ 启动：2026-12-22
 > 来源：[`garden-feasibility/scouting`](https://github.com/YIMENGLAOSHI/garden-feasibility) 赛道 16 · Score 4 · Rank 2
 > 纪律：四项边界声明缺一 → E0 不入榜；四类数据禁止跨栏比较；不申请专利、不持权益。
