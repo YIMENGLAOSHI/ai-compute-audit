@@ -1,6 +1,50 @@
 {
   "repo": "ai-compute-audit",
-  "protocols_version": "v0.2.0",
-  "note": "对外宣称的量化结论逐条登记；pass@k/pass^k/CI 见 EVAL-005，multiplicity/power/I2/leak 见 STAT-006。空数组表示本仓当前无量化对外结论。",
-  "claims": []
+  "protocols_version": "v0.4.2",
+  "note": "取自 README 与 docs/benchmark_protocol.md。本仓的核心结论是「口径决定结论」，故每条数字都绑死对照代际与并发数。",
+  "claims": [
+    {
+      "id": "ascend950pr-gemm-325",
+      "kind": "quant_claim",
+      "evidence": "README.md",
+      "source_date": "2026-12-24",
+      "value": 325,
+      "unit": "TFLOPS (BF16 GEMM)",
+      "reconciled": true,
+      "derivation": "对照 H100（2022 代际）为 44%；同表 MFU 86% 反超全部被测 NVIDIA（第 49 行）",
+      "can_be_quoted": true,
+      "quote_scope": "必须标注对照对象是 2022 代 H100；对 H200/B200/B300 实际差 3–5 倍量级（protocol 第 34 行）"
+    },
+    {
+      "id": "ascend950dt-mfu-31-at-64",
+      "kind": "quant_claim",
+      "evidence": "README.md",
+      "source_date": "2026-12-24",
+      "value": 31,
+      "unit": "% (MFU @64 并发)",
+      "reconciled": true,
+      "derivation": "低并发 94% → 64 并发 31%；并发数是决定性口径（第 50 行）",
+      "can_be_quoted": true,
+      "quote_scope": "31% 不可单独引用，须同附低并发 94% 与 64 并发条件，否则构成误导"
+    },
+    {
+      "id": "coldplate-pue-1130",
+      "kind": "quant_claim",
+      "evidence": "docs/benchmark_protocol.md",
+      "source_date": "2026-12-24",
+      "value": 1.13,
+      "unit": "PUE",
+      "reconciled": true,
+      "derivation": "120 kW 柜，冷板覆盖率 70%→100%，PUE 1.235→1.130（第 15 行）",
+      "can_be_quoted": true,
+      "quote_scope": "机柜级热设计参数，非通用能效承诺；须同附柜功率 120 kW 与覆盖率区间"
+    },
+    {
+      "id": "h100-60-80-without-generation",
+      "kind": "general",
+      "evidence": "docs/benchmark_protocol.md",
+      "note": "「国产卡 ≈H100 的 60–80%」若不声明对照代际与年份，按第 3 节不得入榜。已知多数此类说法对照 2022 年 H100；对 H200/B200/B300 差 3–5 倍。此条作为负对照样本固定下来，防止后续审计拿它当结论。"
+    }
+  ],
+  "unregistered_note": "N-16-14 等来源编号非数字结论，不入 claim。"
 }
