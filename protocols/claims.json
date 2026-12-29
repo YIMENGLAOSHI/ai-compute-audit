@@ -44,7 +44,31 @@
       "kind": "general",
       "evidence": "docs/benchmark_protocol.md",
       "note": "「国产卡 ≈H100 的 60–80%」若不声明对照代际与年份，按第 3 节不得入榜。已知多数此类说法对照 2022 年 H100；对 H200/B200/B300 差 3–5 倍。此条作为负对照样本固定下来，防止后续审计拿它当结论。"
+    },
+    {
+      "id": "cm384-vs-gb200-flops-power",
+      "kind": "quant_claim",
+      "evidence": "ledger/data_audit.csv",
+      "source_date": "2026-12-24",
+      "value": 4.1,
+      "unit": "× (整柜功耗 vs GB200 NVL72)",
+      "reconciled": true,
+      "derivation": "N-16-08：CM384（384×910C）vs GB200 NVL72，算力 1.7×、功耗 4.1×，每 FLOP 功耗 2.5×（4.1/1.7）",
+      "can_be_quoted": false,
+      "note": "测算口径非实测（E1，SemiAnalysis），台账原文即标「禁止当实测引用」。4.1× 必须与 1.7× 成对出现：只引功耗倍数会得出「能效差 4 倍」的错误结论，按每 FLOP 计实为 2.5×。作为负对照登记，防止后续审计把厂商测算当实测"
+    },
+    {
+      "id": "coldplate-pue-118-126-field",
+      "kind": "quant_claim",
+      "evidence": "ledger/data_audit.csv",
+      "source_date": "2026-12-24",
+      "value": 1.26,
+      "unit": "PUE (区间上界)",
+      "reconciled": true,
+      "derivation": "N-16-12：广东 14 个冷板柜 8 个月实测，冷板 PUE 1.18–1.26，同机房风冷对照 1.42–1.55（E2）",
+      "can_be_quoted": true,
+      "quote_scope": "区间结论，此处取上界 1.26 作单值，不可把上界当典型值引用。须同附同机房风冷对照 1.42–1.55 与气候带限制：北方气候带同套系统 PUE 低 0.06–0.12（N-16-15），禁止跨气候带直接比。与 coldplate-pue-1130（模型+测算，120 kW 柜）不是同一类证据：那条是测算，这条是 8 个月实测"
     }
   ],
-  "unregistered_note": "N-16-14 等来源编号非数字结论，不入 claim。"
+  "unregistered_note": "N-16-14 等来源编号非数字结论，不入 claim。台账另有两条 E2 实测未逐条登记：N-16-11（风冷 1.50 / 浸没 1.27，改善 15.3%，限「禁止与不同冷源系统直接比」）与 N-16-13（天翼云 PUE 1.45→1.18、吞吐 +18.6%，限「禁止与他厂改造数据混比」）。未登记的理由不是证据弱，而是均为双端或区间结论，quant_claim 只能装单值，强行取一端会丢掉「改善幅度」这个真正被引用的量；待区间型 kind 出现再登记。两行的完整口径与限制保留在 ledger/data_audit.csv 原位，未桥接即对外不构成结论。"
 }
