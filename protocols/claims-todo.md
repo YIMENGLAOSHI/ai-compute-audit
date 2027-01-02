@@ -1,7 +1,11 @@
 # claims 待登记清单（自动扫描，非结论）
 
-本文件由 `frontier-watch/tools/claim_scan.py` 生成。
+本文件由 `frontier-watch/tools/claim_scan.py` **v0.8.3** 生成，扫描日 2027-01-02。
+本次参数：`max_files=14, max_tables=20, schema=on`
 **它不是结论，也不判定真伪**——只是把带数字的表述摆出来，让作者决定哪些要登记。
+
+> 版本行的用途：扫描规则变更会改变候选集合（v0.8.2 补量级信号时 13 仓 131 → 160）。
+> 清单若由旧版生成，它列出的候选就不完整，而**未列出的数字无法被审阅**。
 
 ## 为什么要有这一步
 
@@ -22,7 +26,7 @@
 |---|---|---|---|---|
 | `README.md:49` | Markdown | agent_eval | pct | 1. 昇腾 950PR：BF16 GEMM 325 TFLOPS（H100 44%，2022 代际对照），但 MFU 86% 反超全部被测 NVIDIA； |
 | `README.md:50` | Markdown | stat_test | pct | 2. 线上 950DT：低并发 94% → 64 并发 31%——**并发数是决定性口径**； |
-| `docs/benchmark_protocol.md:15` | Markdown | stat_test | pct | \| 3 \| **单柜功率**（kW） \| 冷板覆盖率随柜功率变化；120kW 柜 70%→100% 覆盖 PUE 1.235→1.130 \| N-16-14 \| |
+| `docs/benchmark_protocol.md:15` | Markdown | stat_test | pct,magnitude | \| 3 \| **单柜功率**（kW） \| 冷板覆盖率随柜功率变化；120kW 柜 70%→100% 覆盖 PUE 1.235→1.130 \| N-16-14 \| |
 | `docs/benchmark_protocol.md:16` | Markdown | stat_test | pct | \| 4 \| **负载率/并发数** \| 昇腾 950DT 低并发 94% → 64 并发 31%，口径不同结论相反 \| N-16-09 \| |
 | `docs/benchmark_protocol.md:33` | Markdown | stat_test | pct | 「国产卡 ≈ H100 的 60–80%」类数字若不声明**对照对象的代际与年份**，不得入榜。 |
 | `docs/benchmark_protocol.md:34` | Markdown | stat_test | mult | 已知事实：多数此类说法对照的是 **2022 年 H100**；对 H200/B200/B300 实际差 3–5 倍量级。 |
@@ -40,8 +44,8 @@
 | `ledger/data_audit.csv:5` | 台账 | stat_test | pct,mult | record_id=N-16-10 \| category=方法论 \| subject=“国产卡≈H100 60–80%”说法 \| metric=对照口径 \| value=— \|... |
 | `ledger/data_audit.csv:6` | 台账 | stat_test | pct | record_id=N-16-11 \| category=连续工程实测（对照实验） \| subject=风冷 vs 单相浸没（同冷源） \| metric=年均 PUE \| val... |
 | `ledger/data_audit.csv:7` | 台账 | stat_test | pct | record_id=N-16-12 \| category=连续工程实测 \| subject=广东 14 个冷板柜（8 个月实测） \| metric=PUE \| value=冷板 ... |
-| `ledger/data_audit.csv:8` | 台账 | stat_test | pct | record_id=N-16-13 \| category=连续工程实测 \| subject=天翼云 20 台 8 卡 H100 \| metric=改造前后 PUE/吞吐 \| va... |
-| `ledger/data_audit.csv:9` | 台账 | stat_test | pct | record_id=N-16-14 \| category=模型+测算 \| subject=冷板覆盖率 vs PUE（120kW 柜） \| metric=PUE \| value=覆... |
+| `ledger/data_audit.csv:8` | 台账 | stat_test | pct,magnitude | record_id=N-16-13 \| category=连续工程实测 \| subject=天翼云 20 台 8 卡 H100 \| metric=改造前后 PUE/吞吐 \| va... |
+| `ledger/data_audit.csv:9` | 台账 | stat_test | pct,magnitude | record_id=N-16-14 \| category=模型+测算 \| subject=冷板覆盖率 vs PUE（120kW 柜） \| metric=PUE \| value=覆... |
 
 
 ## 怎么处理每一条
